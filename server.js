@@ -6,9 +6,11 @@ const Admin = require('./models/Admin');
 
 const app = express();
 
-// Allow any localhost port (dev) plus origins listed in CLIENT_URL (comma separated)
-const allowed = (process.env.CLIENT_URL || '')
-  .split(',')
+// Allow any localhost port (dev), the live frontend, and origins listed in CLIENT_URL (comma separated)
+const allowed = [
+  'https://mugavari-front-indol.vercel.app',
+  ...(process.env.CLIENT_URL || '').split(','),
+]
   .map((s) => s.trim().replace(/\/$/, ''))
   .filter(Boolean);
 

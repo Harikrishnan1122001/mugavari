@@ -65,6 +65,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/properties', require('./routes/properties'));
+app.use('/api/leads', require('./routes/leads'));
 app.use('/api/upload', require('./routes/upload'));
 
 // Error handler

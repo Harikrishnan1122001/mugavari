@@ -5,7 +5,7 @@ const Admin = require('../models/Admin');
 const router = express.Router();
 
 // POST /api/auth/login
-router.post('/login', async (req, res) => {
+router.post('/login', require('../middleware/limit')(8, 15), async (req, res) => {
   try {
     const { email, password } = req.body;
     const admin = await Admin.findOne({ email: (email || '').toLowerCase() });

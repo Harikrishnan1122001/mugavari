@@ -1,7 +1,5 @@
 const mongoose = require('mongoose');
-
 const wordCount = (s) => (s || '').trim().split(/\s+/).filter(Boolean).length;
-
 const propertySchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true, maxlength: 200 },
@@ -34,5 +32,4 @@ const propertySchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
 module.exports = mongoose.model('Property', propertySchema);

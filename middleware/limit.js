@@ -1,4 +1,3 @@
-// Per-instance rate limit (on serverless this slows abuse but is not a hard guarantee)
 module.exports = (max, minutes) => {
   const hits = new Map();
   return (req, res, next) => {
